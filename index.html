@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Janu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        /* --- General Styles --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Prevent scrolling during animations */
+            background-color: black; /* Initial black background */
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0; /* Scenes start hidden */
+            visibility: hidden;
+        }
+
+        /* Cute font for headers */
+        .cute-font {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* --- Global Click Button --- */
+        .click-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            padding: 10px 20px;
+            background-color: white;
+            color: #ff69b4; /* Pink text */
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 100; /* Always on top */
+            opacity: 0; /* Start hidden */
+            visibility: hidden;
+        }
+
+        /* --- Scene 1: Cake --- */
+        #scene-cake {
+            background-color: #ffb6c1; /* Light Pink */
+            opacity: 1; /* Start visible */
+            visibility: visible;
+        }
+
+        .cake-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .cake-graphic {
+            width: 150px;
+            height: auto;
+        }
+
+        .janu-text {
+            color: #d11141; /* Reddish pink from video */
+            font-size: 2.5rem;
+            margin-top: 20px;
+        }
+
+        /* --- Scene 2: Envelope --- */
+        #scene-envelope {
+            background-color: black;
+        }
+
+        .envelope {
+            width: 200px;
+            height: 140px;
+            background-color: #d11141; /* Red envelope */
+            position: relative;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Envelope flap */
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 70px solid #b10e37; /* Darker red for flap */
+            transform-origin: top;
+            z-index: 2;
+        }
+
+        .cute-circle {
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: red; /* Heart color */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .by-charu {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: white;
+        }
+
+        /* --- Scene 3: Letter Content --- */
+        #scene-letter {
+            background-color: #fff0f5; /* Very light pink background */
+            color: #333;
+            padding: 20px;
+            overflow-y: auto; /* Allow scrolling for long text */
+        }
+
+        .letter-content {
+            max-width: 600px;
+            text-align: center;
+            opacity: 0; /* Start hidden for text animation */
+        }
+
+        .letter-content h2 {
+            color: #d11141;
+            margin-bottom: 30px;
+        }
+
+        .heart-graphic {
+            color: red;
+            font-size: 4rem;
+            margin: 20px 0;
+        }
+
+        .lucky-text {
+            color: #ff1493; /* Deep pink */
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 20px 0;
+        }
+
+        /* Letter paper style */
+        .paper-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: left; /* Message aligned left */
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* --- Scene 4: Flying Hearts & Final Message --- */
+        #scene-final {
+            background-color: black;
+        }
+
+        .flying-heart {
+            position: absolute;
+            color: red;
+            font-size: 1.5rem;
+            opacity: 0;
+        }
+
+        .i-love-you {
+            text-align: center;
+            opacity: 0; /* Start hidden */
+        }
+
+        .love-you-janu {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff69b4; /* Pink */
+            opacity: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="scene-cake" class="scene">
+        <div class="cake-container">
+            <div class="cake-graphic" style="font-size: 80px;">🎂</div>
+        </div>
+        <h1 class="cute-font janu-text">Happy birthday janu ♡</h1>
+        <button id="btn-to-envelope" class="click-btn">Click Me</button>
+    </div>
+
+    <div id="scene-envelope" class="scene">
+        <div class="envelope" id="envelope-main">
+            <div class="cute-circle">❤</div>
+        </div>
+        <div class="cute-font by-charu">by charu</div>
+        <button id="btn-to-letter" class="click-btn">Open</button>
+    </div>
+
+    <div id="scene-letter" class="scene">
+        <div class="letter-content" id="letter-text-wrapper">
+            <h1 class="cute-font">Happy bdy pranay 💞</h1>
+            
+            <div class="heart-graphic">❤</div>
+            <div class="lucky-text">love you</div>
+            <p class="lucky-text">I am very lucky to have you with me 💞</p>
+
+            <div class="paper-content">
+                <p>To my Janu,</p>
+                <p>Happy 19th birthday! May your day go well. I love you sm and I'm lucky to have you in my lifeee. You are my Janu.</p>
+                <p>Pyar dikhane me maut ati hai mujhe, isliye esi harkte karke bata deti hoon ki ILY. Apke liye har cringe se cringe harkate krlu yaar. Mwah!</p>
+                <p>Love you,</p>
+                <p>(Charu)</p>
+            </div>
+        </div>
+        <button id="btn-close-letter" class="click-btn">Close Letter</button>
+    </div>
+
+    <div id="scene-final" class="scene">
+        <div id="hearts-container"></div> <div class="i-love-you" id="final-ily">
+            <div class="cute-font" style="font-size: 3rem; color: #ff69b4;">I love you</div>
+            <div style="font-size: 5rem;">💖</div>
+        </div>
+
+        <div class="cute-font love-you-janu" id="final-bottom-text">Love you janu</div>
+    </div>
+
+    <script>
+        // --- Helper Function for switching scenes ---
+        function showScene(sceneId, onCompleteFunc) {
+            gsap.to(".scene", { opacity: 0, visibility: "hidden", duration: 0.5 }); // Hide all
+            gsap.to(sceneId, { opacity: 1, visibility: "visible", duration: 0.5, delay: 0.5, onComplete: onCompleteFunc }); // Show target
+            
+            // Hide all global buttons automatically when scene changes
+            gsap.to(".click-btn", { opacity: 0, visibility: "hidden", duration: 0.2 });
+        }
+
+        // === 1. Scene Cake initialization ===
+        window.onload = function() {
+            const tlCake = gsap.timeline();
+            tlCake.from("#scene-cake .cake-graphic", { y: -100, opacity: 0, duration: 1, ease: "bounce.out" })
+                  .from("#scene-cake h1", { opacity: 0, y: 20, duration: 0.8 }, "-=0.5")
+                  .to("#btn-to-envelope", { opacity: 1, visibility: "visible", duration: 0.5 });
+        };
+
+        // === 2. Switch to Envelope ===
+        document.getElementById("btn-to-envelope").onclick = function() {
+            showScene("#scene-envelope", () => {
+                // Animation for envelope arrival
+                gsap.from("#envelope-main", { scale: 0, rotation: 180, duration: 1, ease: "back.out(1.7)" });
+                gsap.from(".by-charu", { opacity: 0, y: 20, duration: 0.5, delay: 0.8 });
+                gsap.to("#btn-to-letter", { opacity: 1, visibility: "visible", duration: 0.5, delay: 1.2 });
+            });
+        };
+
+        // === 3. Switch to Letter ===
+        document.getElementById("btn-to-letter").onclick = function() {
+            // First: Animate the envelope opening
+            const tlOpen = gsap.timeline({ onComplete: () => {
+                // After opening animation, switch scene
+                showScene("#scene-letter", () => {
+                    // Animate the letter text content smoothly
+                    gsap.to("#letter-text-wrapper", { opacity: 1, duration: 1 });
+                    gsap.from("#letter-text-wrapper > *", { opacity: 0, y: 20, stagger: 0.3, duration: 0.8 }); // Staggered entrance
+                    gsap.to("#btn-close-letter", { opacity: 1, visibility: "visible", duration: 0.5, delay: 3 }); // Delay button
+                });
+            }});
+
+            // The 'open' animation
+            tlOpen.to("#envelope-main .cute-circle", { scale: 1.2, duration: 0.3 })
+                  .to("#envelope-main", { y: -50, opacity: 0, duration: 0.8, ease: "power2.in" });
+        };
+
+        // === 4. Close Letter and show Final Scene ===
+        document.getElementById("btn-close-letter").onclick = function() {
+            // First: Animate the letter 'closing' (fading out)
+            gsap.to("#scene-letter", { opacity: 0, duration: 1, onComplete: () => {
+                // Switch to final scene background (black)
+                showScene("#scene-final", () => {
+                    // Trigger the flying hearts
+                    createFlyingHearts();
+                });
+            }});
+        };
+
+        // --- 5. Final Scene: Flying Hearts Logic ---
+        function createFlyingHearts() {
+            const container = document.getElementById("hearts-container");
+            const heartCount = 30;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement("div");
+                heart.className = "flying-heart";
+                heart.innerHTML = "❤"; // Unicode heart
+                container.appendChild(heart);
+
+                // Random starting positions
+                const startX = Math.random() * window.innerWidth;
+                const startY = window.innerHeight + 50;
+
+                // Set initial position
+                gsap.set(heart, { x: startX, y: startY });
+
+                // Animate the heart flying up
+                gsap.to(heart, {
+                    opacity: 1,
+                    y: -100, // Fly above the screen
+                    x: startX + (Math.random() - 0.5) * 200, // Random horizontal drift
+                    duration: 3 + Math.random() * 2, // Random duration
+                    delay: Math.random() * 2, // Random stagger delay
+                    ease: "power1.out",
+                    onComplete: () => {
+                        heart.remove(); // Clean up memory
+                    }
+                });
+            }
+
+            // After hearts have been flying for a moment, show the final messages
+            gsap.to("#final-ily", { opacity: 1, scale: 1.1, duration: 1.5, delay: 4, ease: "elastic.out(1, 0.3)" });
+            gsap.to("#final-bottom-text", { opacity: 1, y: -20, duration: 1, delay: 5 });
+        }
+
+    </script>
+</body>
+</html>
